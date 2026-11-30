@@ -822,11 +822,16 @@
 
     // Gola: pointed shirt collar with a button placket (Enedina, Sonja, Nise)
     const flap = `M386 358 L304 316 Q288 330 294 348 L336 440 Q362 402 386 358 Z`;
-    slot('gola').options.push({ id: 'colarinho', label: 'Colarinho', layers: [{ region: 'body.all', z: 30.5, if: { sleevecut: ['longa', 'curta', 'sem'] }, svg:
-      `<path d="M386 362 V930" stroke="#1d1712" stroke-width="6"/>` + [480, 600, 720, 840].map(y => `<circle cx="400" cy="${y}" r="10" fill="{shirt-light}" stroke="#1d1712" stroke-width="5"/>`).join('') +
+    // the placket runs to the hem: to the waist on a normal shirt, only to the cropped hem (y 800) on a cropped one
+    const collar = (bottom, buttons) => `<path d="M386 362 V${bottom}" stroke="#1d1712" stroke-width="6"/>` +
+      buttons.map(y => `<circle cx="400" cy="${y}" r="10" fill="{shirt-light}" stroke="#1d1712" stroke-width="5"/>`).join('') +
       `<path d="${flap}" fill="{shirt}" ${INK}/><path d="${flap}" transform="translate(772 0) scale(-1 1)" fill="{shirt}" ${INK}/>` +
       `<path d="M318 340 Q330 380 346 410" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="8" stroke-linecap="round"/>` +
-      `<path d="M1052 318 Q1140 300 1228 318 L1222 352 Q1140 336 1058 352 Z" fill="{shirt}" ${INK}/>` }] });
+      `<path d="M1052 318 Q1140 300 1228 318 L1222 352 Q1140 336 1058 352 Z" fill="{shirt}" ${INK}/>`;
+    const sleeved = ['longa', 'curta', 'sem'];
+    slot('gola').options.push({ id: 'colarinho', label: 'Colarinho', layers: [
+      { region: 'body.all', z: 30.5, if: { sleevecut: sleeved, shirtlen: ['normal'] }, svg: collar(930, [480, 600, 720, 840]) },
+      { region: 'body.all', z: 30.5, if: { sleevecut: sleeved, shirtlen: ['cropped'] }, svg: collar(800, [480, 600, 720]) }] });
 
     // No pescoço: bow tie (Enedina's graduation photo)
     slot('neck').options.push({ id: 'gravata', label: 'Gravata borboleta', layers: [{ region: 'body.front', z: 38, svg:
