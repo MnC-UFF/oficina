@@ -1471,7 +1471,7 @@
         { ...same('#d9ecf7', 'shirt', 'sleeves'), coat: '#ffffff', neck: '#2a9d8f', pants: '#2b3040', ...same(D, 'shoes', 'belt') }),
       U('paleontologia', 'Paleontologia', { print: 'farda', gola: 'colarinho', headwear: 'chapeu', sleevecut: 'curta' },
         { ...same('#c8b48a', 'shirt', 'sleeves'), print: '#8a7a55', headwear: '#d8cdb0', pants: '#8a7a55', shoes: '#5a3e24', belt: '#5a3e24' }),
-      U('quimica', 'Química', { coat: 'sim', glasses: 'protecao', gloves: 'com' },
+      U('quimica', 'Pesquisadora', { coat: 'sim', glasses: 'protecao', gloves: 'com' },
         { ...same('#f2b8c6', 'shirt', 'sleeves'), coat: '#ffffff', glasses: '#3c64c8', gloves: '#7c7ce8', pants: '#2b3040', ...same(D, 'shoes', 'belt') }, ['jalecofechado']),
       U('veterinaria', 'Veterinária', { coat: 'sim', neck: 'estetoscopio' },
         { ...same('#3f9a7a', 'shirt', 'sleeves', 'coat', 'pants'), ...same(D, 'shoes', 'belt') }, ['jalecofechado']),
