@@ -519,32 +519,49 @@
   .wl-mode small { font-size: .8rem; line-height: 1.35; color: #4c6274; }
   .wl-demo { display: flex; align-items: center; justify-content: space-between; gap: 4px; height: 30px; border: 1px solid #c9d6df; border-radius: 999px; background: var(--field); padding: 0 8px; font-weight: 700; font-size: .82rem; color: var(--field-ink); }
   .wl-demo .ar { color: var(--red); font-size: 1.6rem; font-weight: 800; line-height: 1; margin-top: -3px; }
-  .wl-demo.list { border-radius: 8px; }
+  .wl-demo.list { border-radius: 0; }
+  .wl-demo { border-radius: 0; transition: box-shadow .15s; }
+  .wl-demo small { font-weight: 600; font-size: .7rem; color: #5b7385; margin-left: 4px; }
+  .wl-demo .ar { display: inline-block; transition: transform .15s; }
+  .wl-demo .ar.tap { transform: scale(1.45); }
+  .wl-demo.tap { box-shadow: 0 0 0 3px var(--accent-soft), 0 0 0 4px var(--red); }
+  .wl-dd { position: relative; display: block; z-index: 1; }
+  .wl-drop { position: absolute; left: 0; right: 0; top: 100%; display: flex; flex-direction: column; background: var(--field); color: var(--field-ink); border: 1px solid #c9d6df; box-shadow: 0 4px 12px rgba(0,0,0,.18); font-size: .82rem; font-weight: 600;
+    transform-origin: top; transform: scaleY(0); opacity: 0; transition: transform .2s, opacity .2s; }
+  .wl-dd.open .wl-drop { transform: none; opacity: 1; }
+  .wl-drop i { font-style: normal; padding: 3px 8px; }
+  .wl-drop i.on { background: var(--panel); color: #ffffff; }
+  @media (prefers-reduced-motion: reduce) { .wl-demo .ar, .wl-drop { transition: none; } }
   .wl-demo.list .ar { font-size: .8rem; }
   .wl-menu { display: flex; gap: 14px; align-items: flex-start; margin-top: 8px; }
   .wl-menu .mm { flex: 0 0 auto; width: 190px; background: var(--panel); color: var(--on-panel); border-radius: 8px; font-size: .78rem; font-weight: 700; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
-  .wl-menu .mm div { padding: 5px 10px; display: flex; justify-content: space-between; border-top: 1px solid rgba(255,255,255,.12); }
+  .wl-menu .mm div { padding: 5px 10px; display: flex; gap: 8px; align-items: center; border-top: 1px solid rgba(255,255,255,.12); }
+  .wl-menu .mm .mh { justify-content: space-between; }
   .wl-menu .mm .mh { background: var(--panel-head); border-top: 0; }
   .wl-menu .mm .ar { color: var(--sun); }
   .wl-menu p { margin: 0; }
   .wl-more { display: inline-grid; place-items: center; width: 28px; height: 22px; border-radius: 999px; background: var(--panel); color: #ffffff; font-weight: 800; vertical-align: middle; }
   .wl-body details { margin-top: 14px; border: 2px solid #c9d6df; border-radius: 10px; padding: 6px 12px; }
   .wl-body summary { cursor: pointer; font-weight: 800; color: var(--panel); }
-  .wl-body dl { margin: 6px 0 4px; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: .88rem; }
+  .wl-body dl { margin: 6px 0 4px; display: grid; grid-template-columns: auto 1fr; gap: 0 12px; font-size: .88rem; }
+  .wl-body dt, .wl-body dd { padding: 7px 0; border-top: 1px solid #dde5eb; }
+  .wl-body dt:first-of-type, .wl-body dd:first-of-type { border-top: 0; }
   .wl-body dt { font-weight: 800; white-space: nowrap; }
   .wl-body dd { margin: 0; }
   .wl-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 18px 14px; border-top: 1px solid #c9d6df; }
   .wl-foot label { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: .9rem; cursor: pointer; }
   .wl-foot input { width: 20px; height: 20px; accent-color: var(--red); margin: 0; }
   .wl-foot .btn.primary { background: var(--red); border: 2px solid var(--red); color: #ffffff; padding: 8px 22px; font-size: 1rem; }
-  @media (max-width: 520px) { .wl-modes { grid-template-columns: 1fr; } .wl-menu { flex-direction: column; } .wl-body dl { grid-template-columns: 1fr; gap: 0 0; } .wl-body dd { margin-bottom: 6px; } }
+  @media (max-width: 520px) { .wl-modes { grid-template-columns: 1fr; } .wl-menu { flex-direction: column; } .wl-body dl { grid-template-columns: 1fr; } .wl-body dd { border-top: 0; padding-top: 0; } }
   html[data-ui="escuro"] dialog#welcome { background: var(--panel); color: var(--ink); border-color: var(--panel-head); }
   html[data-ui="escuro"] .wl-body h3, html[data-ui="escuro"] .wl-body summary { color: var(--sun); }
   html[data-ui="escuro"] .wl-opt, html[data-ui="escuro"] .wl-mode { background: var(--panel-head); color: var(--ink); border-color: #3c4a59; }
   html[data-ui="escuro"] .wl-opt[aria-checked="true"], html[data-ui="escuro"] .wl-mode[aria-checked="true"] { border-color: var(--red); background: #3a2a30; }
   html[data-ui="escuro"] .wl-mode small { color: var(--muted); }
   html[data-ui="escuro"] .wl-more { background: var(--panel-head); border: 1px solid #3c4a59; }
-  html[data-ui="escuro"] .wl-demo { border-color: #3c4a59; }
+  html[data-ui="escuro"] .wl-demo, html[data-ui="escuro"] .wl-drop { border-color: #3c4a59; }
+  html[data-ui="escuro"] .wl-body dt, html[data-ui="escuro"] .wl-body dd { border-top-color: #3c4a59; }
+  html[data-ui="escuro"] .wl-demo small { color: var(--muted); }
   html[data-ui="escuro"] .wl-body details, html[data-ui="escuro"] .wl-foot { border-color: #3c4a59; }
 </style>
 </head>
@@ -633,7 +650,7 @@
       <div class="menu" id="moreMenu" role="menu" aria-label="Configurações" hidden>
         <div class="menu-head"><span>Configurações</span><button type="button" class="btn small more-btn" id="moreClose" aria-label="Fechar as configurações" title="Fechar">&#10005;</button></div>
         <div class="menu-item"><button type="button" class="menu-row solo" role="menuitem" id="placarBtn"><span class="sub-arrow" aria-hidden="true">&#9666;</span> Métricas</button></div>
-        <div class="menu-item"><button type="button" class="menu-row solo" role="menuitem" id="welcomeBtn"><span class="sub-arrow" aria-hidden="true">&#9666;</span> Ver as preferências e a ajuda</button></div>
+        <div class="menu-item"><button type="button" class="menu-row solo" role="menuitem" id="welcomeBtn"><span class="sub-arrow" aria-hidden="true">&#9666;</span> Preferências</button></div>
         <div class="menu-item has-sub">
           <button type="button" class="menu-row" role="menuitem" aria-haspopup="menu" aria-expanded="false">Cores da página <span class="sub-arrow" aria-hidden="true">&#9666;</span></button>
           <div class="submenu" role="menu" aria-label="Cores da página" data-setting="theme">
@@ -745,13 +762,13 @@
     </div>
     <h3>Como escolher cabelo, roupas e acessórios</h3>
     <div class="wl-modes" role="radiogroup" aria-label="Exibição das opções" data-setting="display">
-      <button type="button" class="wl-mode" role="radio" data-value="setas"><b>Setas</b><span class="wl-demo" aria-hidden="true"><span class="ar">&lsaquo;</span>Cabelo cacheado<span class="ar">&rsaquo;</span></span><small>Toque nas setas para passar as opções uma por uma e ver cada uma na boneca.</small></button>
-      <button type="button" class="wl-mode" role="radio" data-value="lista"><b>Lista suspensa</b><span class="wl-demo list" aria-hidden="true">Cabelo cacheado<span class="ar">&#9660;</span></span><small>Toque no nome para abrir a lista com todas as opções e escolher direto.</small></button>
+      <button type="button" class="wl-mode" role="radio" data-value="setas"><b>Setas</b><span class="wl-demo" id="wlArrows" aria-hidden="true"><span class="ar">&lsaquo;</span><span class="nm">Opção 1 <small>1/3</small></span><span class="ar nx">&rsaquo;</span></span><small>Toque nas setas para passar as opções uma por uma e ver cada uma na boneca.</small></button>
+      <button type="button" class="wl-mode" role="radio" data-value="lista"><b>Lista suspensa</b><span class="wl-dd" id="wlList" aria-hidden="true"><span class="wl-demo list"><span class="nm">Opção 1</span><span class="ar">&#9660;</span></span><span class="wl-drop"><i>Opção 1</i><i>Opção 2</i><i>Opção 3</i></span></span><small>Toque no nome para abrir a lista com todas as opções e escolher direto.</small></button>
     </div>
     <h3>Pode mudar depois</h3>
     <div class="wl-menu">
-      <div class="mm" aria-hidden="true"><div class="mh">Configurações <span>&#10005;</span></div><div><span><span class="ar">&#9666;</span> Métricas</span></div><div>Cores da página <span class="ar">&#9666;</span></div><div>Exibição das opções <span class="ar">&#9666;</span></div><div>Tamanho do texto <span class="ar">&#9666;</span></div><div><span><span class="ar">&#9666;</span> Ver as preferências e a ajuda</span></div></div>
-      <p>Tudo isso pode ser trocado a qualquer momento no botão <span class="wl-more" aria-hidden="true">&#8943;</span> (Configurações), no alto da página, ao lado de Feedback. Lá também dá para abrir esta tela de novo.</p>
+      <div class="mm" aria-hidden="true"><div class="mh">Configurações <span>&#10005;</span></div><div><span class="ar">&#9666;</span> Métricas</div><div><span class="ar">&#9666;</span> Preferências</div><div><span class="ar">&#9666;</span> Cores da página</div><div><span class="ar">&#9666;</span> Exibição das opções</div><div><span class="ar">&#9666;</span> Tamanho do texto</div></div>
+      <p>Tudo isso pode ser trocado a qualquer momento no botão <span class="wl-more" aria-hidden="true">&#8943;</span>, no alto da página, ao lado de Feedback. Lá, em Preferências, também dá para abrir esta tela de novo.</p>
     </div>
     <details>
       <summary>O que tem em cada parte da página</summary>
@@ -824,8 +841,8 @@
 <script src="data/model.js"></script>
 <script src="data/layers.js"></script>
 <script src="data/ashley.js"></script>
-<script src="js/config.js?v=71"></script>
-<script src="js/catalog.js?v=71"></script>
-<script src="js/app.js?v=71"></script>
+<script src="js/config.js?v=72"></script>
+<script src="js/catalog.js?v=72"></script>
+<script src="js/app.js?v=72"></script>
 </body>
 </html>

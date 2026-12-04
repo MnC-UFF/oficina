@@ -1571,9 +1571,25 @@
     dlg.querySelectorAll('[data-setting] [role="radio"]').forEach(b => b.addEventListener('click', () => {
       const k = b.closest('[data-setting]').dataset.setting; ui[k] = b.dataset.value; if (k === 'theme' && ui.theme !== 'escuro') ui.lightTheme = ui.theme;
       saveUi(); applyUi(); }));
+    // the two little demos loop while the window is open: the arrow passes Opção 1, 2, 3; the list opens, picks the next one, closes
+    const arr = document.getElementById('wlArrows'), lst = document.getElementById('wlList');
+    let timers = [], n = 0, m = 0;
+    const later = (f, ms) => timers.push(setTimeout(f, ms));
+    const stopDemo = () => { timers.forEach(clearTimeout); timers = []; };
+    const arrowLoop = () => { const nx = arr.querySelector('.nx'); nx.classList.add('tap');
+      later(() => { nx.classList.remove('tap'); n = (n + 1) % 3; arr.querySelector('.nm').innerHTML = `Opção ${n + 1} <small>${n + 1}/3</small>`; }, 220);
+      later(arrowLoop, 1500); };
+    const listLoop = () => { const box = lst.querySelector('.wl-demo'), it = [...lst.querySelectorAll('.wl-drop i')], next = (m + 1) % 3;
+      box.classList.add('tap'); later(() => box.classList.remove('tap'), 220);
+      it.forEach((x, i) => x.classList.toggle('on', i === m)); lst.classList.add('open');
+      later(() => it.forEach((x, i) => x.classList.toggle('on', i === next)), 800);
+      later(() => { lst.classList.remove('open'); m = next; lst.querySelector('.nm').textContent = `Opção ${m + 1}`; }, 1500);
+      later(listLoop, 2900); };
+    const startDemo = () => { stopDemo(); if (arr) later(arrowLoop, 900); if (lst) later(listLoop, 1200); };
+    dlg.addEventListener('close', stopDemo);
     const open = () => { hide.checked = !!ui.welcomeHidden; applyUi(); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
-      document.getElementById('welcomeOk').focus(); };
-    document.getElementById('welcomeOk').addEventListener('click', () => { ui.welcomeHidden = hide.checked; saveUi(); if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); });
+      document.getElementById('welcomeOk').focus(); startDemo(); };
+    document.getElementById('welcomeOk').addEventListener('click', () => { ui.welcomeHidden = hide.checked; saveUi(); if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); stopDemo(); });
     const again = document.getElementById('welcomeBtn');
     if (again) again.addEventListener('click', () => { document.getElementById('moreClose').click(); open(); });
     if (ui.welcomeHidden) return;
@@ -1598,6 +1614,8 @@
       row.addEventListener('click', () => { const o = !item.classList.contains('open'); items.forEach(i => setSub(i, false)); setSub(item, o);
         if (o) item.querySelector('[role="menuitemradio"]').focus(); });
     }
+    // pointing at a plain item (Métricas, Preferências) closes the family that was open
+    menu.querySelectorAll('.menu-item:not(.has-sub)').forEach(i => i.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') items.forEach(x => setSub(x, false)); }));
     menu.querySelectorAll('[role="menuitemradio"]').forEach(b => b.addEventListener('click', () => {
       const k = b.closest('.submenu').dataset.setting; ui[k] = b.dataset.value; if (k === 'theme' && ui.theme !== 'escuro') ui.lightTheme = ui.theme;
       saveUi(); applyUi(); }));
