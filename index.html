@@ -499,6 +499,53 @@
   #consent .btns { display: flex; gap: 8px; }
   #consent .btn { background: #ffffff; color: var(--panel-head); }
   #consent .btn.primary { background: var(--red); color: #ffffff; }
+  /* ---------- first visit: the "Preferências" window (after the opening screen) ---------- */
+  dialog#welcome { background: #ffffff; color: var(--ink); border: 4px solid var(--panel); border-radius: 0; padding: 0; width: min(600px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); }
+  dialog#welcome::backdrop { background: rgba(10, 10, 25, .55); }
+  dialog#welcome[open] { display: flex; flex-direction: column; }
+  .wl-body { overflow-y: auto; padding: 6px 18px 4px; line-height: 1.5; }
+  .wl-body > p { margin: 10px 0 0; }
+  .wl-body h3 { font-family: var(--font-display); font-size: 1.05rem; margin: 16px 0 6px; color: var(--panel); }
+  .wl-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .wl-opt { display: inline-flex; align-items: center; gap: 8px; border: 2px solid #c9d6df; background: #ffffff; color: var(--ink); padding: 6px 12px; font: inherit; font-weight: 700; font-size: .9rem; cursor: pointer; border-radius: 999px; }
+  .wl-opt:hover { border-color: var(--panel); }
+  .wl-opt[aria-checked="true"] { border-color: var(--red); background: var(--accent-soft); }
+  .wl-opt .sw { width: 34px; height: 14px; border-radius: 4px; background: linear-gradient(90deg, var(--a) 0 34%, var(--b) 34% 67%, var(--c) 67%); border: 1px solid rgba(0,0,0,.2); }
+  .wl-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .wl-mode { display: flex; flex-direction: column; gap: 8px; text-align: left; border: 2px solid #c9d6df; background: #ffffff; color: var(--ink); padding: 10px; font: inherit; cursor: pointer; border-radius: 10px; }
+  .wl-mode:hover { border-color: var(--panel); }
+  .wl-mode[aria-checked="true"] { border-color: var(--red); background: var(--accent-soft); }
+  .wl-mode b { font-size: .95rem; }
+  .wl-mode small { font-size: .8rem; line-height: 1.35; color: #4c6274; }
+  .wl-demo { display: flex; align-items: center; justify-content: space-between; gap: 4px; height: 30px; border: 1px solid #c9d6df; border-radius: 999px; background: var(--field); padding: 0 8px; font-weight: 700; font-size: .82rem; color: var(--field-ink); }
+  .wl-demo .ar { color: var(--red); font-size: 1.6rem; font-weight: 800; line-height: 1; margin-top: -3px; }
+  .wl-demo.list { border-radius: 8px; }
+  .wl-demo.list .ar { font-size: .8rem; }
+  .wl-menu { display: flex; gap: 14px; align-items: flex-start; margin-top: 8px; }
+  .wl-menu .mm { flex: 0 0 auto; width: 190px; background: var(--panel); color: var(--on-panel); border-radius: 8px; font-size: .78rem; font-weight: 700; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+  .wl-menu .mm div { padding: 5px 10px; display: flex; justify-content: space-between; border-top: 1px solid rgba(255,255,255,.12); }
+  .wl-menu .mm .mh { background: var(--panel-head); border-top: 0; }
+  .wl-menu .mm .ar { color: var(--sun); }
+  .wl-menu p { margin: 0; }
+  .wl-more { display: inline-grid; place-items: center; width: 28px; height: 22px; border-radius: 999px; background: var(--panel); color: #ffffff; font-weight: 800; vertical-align: middle; }
+  .wl-body details { margin-top: 14px; border: 2px solid #c9d6df; border-radius: 10px; padding: 6px 12px; }
+  .wl-body summary { cursor: pointer; font-weight: 800; color: var(--panel); }
+  .wl-body dl { margin: 6px 0 4px; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: .88rem; }
+  .wl-body dt { font-weight: 800; white-space: nowrap; }
+  .wl-body dd { margin: 0; }
+  .wl-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 18px 14px; border-top: 1px solid #c9d6df; }
+  .wl-foot label { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: .9rem; cursor: pointer; }
+  .wl-foot input { width: 20px; height: 20px; accent-color: var(--red); margin: 0; }
+  .wl-foot .btn.primary { background: var(--red); border: 2px solid var(--red); color: #ffffff; padding: 8px 22px; font-size: 1rem; }
+  @media (max-width: 520px) { .wl-modes { grid-template-columns: 1fr; } .wl-menu { flex-direction: column; } .wl-body dl { grid-template-columns: 1fr; gap: 0 0; } .wl-body dd { margin-bottom: 6px; } }
+  html[data-ui="escuro"] dialog#welcome { background: var(--panel); color: var(--ink); border-color: var(--panel-head); }
+  html[data-ui="escuro"] .wl-body h3, html[data-ui="escuro"] .wl-body summary { color: var(--sun); }
+  html[data-ui="escuro"] .wl-opt, html[data-ui="escuro"] .wl-mode { background: var(--panel-head); color: var(--ink); border-color: #3c4a59; }
+  html[data-ui="escuro"] .wl-opt[aria-checked="true"], html[data-ui="escuro"] .wl-mode[aria-checked="true"] { border-color: var(--red); background: #3a2a30; }
+  html[data-ui="escuro"] .wl-mode small { color: var(--muted); }
+  html[data-ui="escuro"] .wl-more { background: var(--panel-head); border: 1px solid #3c4a59; }
+  html[data-ui="escuro"] .wl-demo { border-color: #3c4a59; }
+  html[data-ui="escuro"] .wl-body details, html[data-ui="escuro"] .wl-foot { border-color: #3c4a59; }
 </style>
 </head>
 <body>
@@ -539,16 +586,16 @@
     <p class="lede">Você já viu uma cientista de papel? Já pensou em ser uma? Monte a sua, do seu jeito!</p>
   </header>
   <div class="views">
-    <div class="viewtabs" role="group" aria-label="Vista"><button class="vtab" data-view="3d" aria-pressed="true" type="button">Boneca</button><button class="vtab" data-view="sheet" aria-pressed="false" type="button">Molde</button></div>
+    <div class="viewtabs" role="group" aria-label="Vista"><button class="vtab" data-view="3d" aria-pressed="true" type="button" title="Mostra a boneca em 3D">Boneca</button><button class="vtab" data-view="sheet" aria-pressed="false" type="button" title="Mostra a folha que vai ser impressa">Molde</button></div>
     <section class="card view d3" aria-label="Boneca em 3D">
-      <div class="view-head"><h2>Boneca</h2><div class="view-tools"><div class="bgpick" title="Cor do fundo da boneca (não muda a impressão)"><span id="bgLabel">Fundo</span> <div class="bgsw" id="bg3d" role="radiogroup" aria-labelledby="bgLabel"></div></div><button class="btn small" id="photo" type="button" title="Copia uma foto da boneca como está na tela">&#128247; Foto</button><button class="btn small" id="photoFront" type="button" title="Copia uma foto da boneca de frente">&#128247; De frente</button><button class="btn small" id="spin" type="button" aria-pressed="true">Girar</button></div></div>
+      <div class="view-head"><h2>Boneca</h2><div class="view-tools"><div class="bgpick" title="Cor do fundo da boneca (não muda a impressão)"><span id="bgLabel">Fundo</span> <div class="bgsw" id="bg3d" role="radiogroup" aria-labelledby="bgLabel"></div></div><button class="btn small" id="photo" type="button" title="Copia uma foto da boneca como está na tela">&#128247; Foto</button><button class="btn small" id="photoFront" type="button" title="Copia uma foto da boneca de frente">&#128247; De frente</button><button class="btn small" id="spin" type="button" aria-pressed="true" title="Liga e desliga o giro da boneca">Girar</button></div></div>
       <div class="d3-slot" id="d3slot"><div id="view3d"></div></div>
       <button type="button" class="pip-tab" id="pipTab" hidden aria-label="Mostrar a boneca">&#9656; Boneca</button>
       <div class="sheet-foot"><span>Arraste para girar a boneca e role (ou use dois dedos) para aproximar</span></div>
     </section>
     <section class="card view sheet" aria-label="Molde para imprimir">
       <div class="view-head sheet-head"><div><h2>Molde</h2></div>
-        <button class="btn small sheet-toggle" id="sheetToggle" type="button" aria-expanded="false" aria-controls="sheetBody" aria-label="Mostrar molde"><span class="eye-label">Mostrar</span> <span class="chev" aria-hidden="true">▾</span></button>
+        <button class="btn small sheet-toggle" id="sheetToggle" type="button" title="Mostra ou esconde a folha do molde" aria-expanded="false" aria-controls="sheetBody" aria-label="Mostrar molde"><span class="eye-label">Mostrar</span> <span class="chev" aria-hidden="true">▾</span></button>
       </div>
       <div id="sheetBody" hidden>
       <div class="sheet-wrap"><canvas id="sheet" width="840" height="1188"></canvas></div>
@@ -579,13 +626,14 @@
   <div class="top-actions">
     <button class="btn small info" id="aboutBtn" type="button" aria-label="Sobre e créditos" title="Sobre e créditos">i</button>
     <button class="btn small" id="tutorialBtn" type="button" title="Vídeo: como montar a boneca">&#9654; Tutorial</button>
-    <button class="btn small" id="reset" type="button">Recomeçar</button>
+    <button class="btn small" id="reset" type="button" title="Volta a boneca para o começo">Recomeçar</button>
     <button class="btn small feedback" id="feedbackBtn" type="button" title="Mande sua opinião para a equipe">Feedback</button>
     <div class="more">
       <button class="btn small more-btn" id="moreBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="moreMenu" aria-label="Configurações" title="Configurações">&#8943;</button>
       <div class="menu" id="moreMenu" role="menu" aria-label="Configurações" hidden>
         <div class="menu-head"><span>Configurações</span><button type="button" class="btn small more-btn" id="moreClose" aria-label="Fechar as configurações" title="Fechar">&#10005;</button></div>
         <div class="menu-item"><button type="button" class="menu-row solo" role="menuitem" id="placarBtn"><span class="sub-arrow" aria-hidden="true">&#9666;</span> Métricas</button></div>
+        <div class="menu-item"><button type="button" class="menu-row solo" role="menuitem" id="welcomeBtn"><span class="sub-arrow" aria-hidden="true">&#9666;</span> Ver as preferências e a ajuda</button></div>
         <div class="menu-item has-sub">
           <button type="button" class="menu-row" role="menuitem" aria-haspopup="menu" aria-expanded="false">Cores da página <span class="sub-arrow" aria-hidden="true">&#9666;</span></button>
           <div class="submenu" role="menu" aria-label="Cores da página" data-setting="theme">
@@ -622,7 +670,7 @@
     <section class="card group" aria-labelledby="printTitle">
       <h2 id="printTitle">Imprimir</h2>
       <div class="name-row">
-        <label class="small" for="name">Nome na base<input type="text" id="name" maxlength="48" autocomplete="off"></label>
+        <label class="small" for="name" title="O nome que aparece na base da boneca">Nome na base<input type="text" id="name" maxlength="48" autocomplete="off"></label>
         <div class="small-col"><span data-color-slot="base"></span></div>
       </div>
       <div class="row2">
@@ -630,15 +678,15 @@
         <label class="small" for="nameSize">Tamanho da letra<input type="range" id="nameSize" min="40" max="140" value="100"></label>
       </div>
       <div class="row2">
-        <label class="small" for="paper">Papel<select id="paper"><option value="A4">A4 (tamanho normal)</option><option value="A3">A3 (boneca maior)</option></select></label>
-        <label class="small" for="model">Molde<select id="model"></select></label>
+        <label class="small" for="paper" title="A4 é o tamanho normal; em A3 a boneca sai maior">Papel<select id="paper"><option value="A4">A4 (tamanho normal)</option><option value="A3">A3 (boneca maior)</option></select></label>
+        <label class="small" for="model" title="O simplificado tem menos abas e é mais rápido; o completo fica mais firme">Molde<select id="model"></select></label>
       </div>
       <div class="name-row" id="qrBody">
         <label class="small" for="qrUrl">QR code na base (só aparece se tiver um link)<input type="text" id="qrUrl" maxlength="300" autocomplete="off" spellcheck="false" inputmode="url" placeholder="https://..."></label>
         <div class="small-col"><span data-color-slot="qr"></span></div>
       </div>
       <div class="print-actions">
-        <button class="btn primary" id="pdf" type="button">Baixar PDF</button>
+        <button class="btn primary" id="pdf" type="button" title="Baixa o molde em PDF para imprimir">Baixar PDF</button>
         <button class="btn primary print-info" id="printInfoBtn" type="button" aria-label="Como imprimir e montar" title="Como imprimir e montar">i</button>
       </div>
     </section>
@@ -673,6 +721,59 @@
 <dialog id="placar" class="info-dialog" aria-labelledby="placarTitle">
   <div class="tut-head"><h2 id="placarTitle">Métricas</h2><button class="btn small" id="placarClose" type="button" aria-label="Fechar">&#10005;</button></div>
   <div class="info-body" id="placarBody"></div>
+</dialog>
+
+<dialog id="welcome" aria-labelledby="welcomeTitle">
+  <div class="tut-head"><h2 id="welcomeTitle">Preferências</h2></div>
+  <div class="wl-body">
+    <p><strong>Boas-vindas ao Cientista de Papel!</strong> Aqui você monta a sua cientista do seu jeito e vê a boneca em 3D enquanto escolhe. Depois o programa faz o molde planificado: é só baixar o PDF, imprimir, recortar, dobrar e montar a boneca de verdade.</p>
+    <p>Antes de começar, escolha como prefere ver a página:</p>
+    <h3>Cores da página</h3>
+    <div class="wl-opts" role="radiogroup" aria-label="Cores da página" data-setting="theme">
+      <button type="button" class="wl-opt" role="radio" data-value="padrao"><i class="sw" style="--a:#fed652;--b:#015d8c;--c:#cd4245"></i>Padrão</button>
+      <button type="button" class="wl-opt" role="radio" data-value="lavanda"><i class="sw" style="--a:#efe4fb;--b:#5b3c99;--c:#e0457b"></i>Lavanda</button>
+      <button type="button" class="wl-opt" role="radio" data-value="menta"><i class="sw" style="--a:#d9f2e6;--b:#1d6f58;--c:#e8702a"></i>Menta</button>
+      <button type="button" class="wl-opt" role="radio" data-value="pb"><i class="sw" style="--a:#ffffff;--b:#222222;--c:#000000"></i>Preto e branco</button>
+      <button type="button" class="wl-opt" role="radio" data-value="escuro"><i class="sw" style="--a:#12171e;--b:#1f2a36;--c:#e2585b"></i>Modo escuro</button>
+    </div>
+    <h3>Tamanho do texto</h3>
+    <div class="wl-opts" role="radiogroup" aria-label="Tamanho do texto" data-setting="text">
+      <button type="button" class="wl-opt" role="radio" data-value="pequeno">Pequeno</button>
+      <button type="button" class="wl-opt" role="radio" data-value="normal">Normal</button>
+      <button type="button" class="wl-opt" role="radio" data-value="grande">Grande</button>
+      <button type="button" class="wl-opt" role="radio" data-value="extra">Extra grande</button>
+    </div>
+    <h3>Como escolher cabelo, roupas e acessórios</h3>
+    <div class="wl-modes" role="radiogroup" aria-label="Exibição das opções" data-setting="display">
+      <button type="button" class="wl-mode" role="radio" data-value="setas"><b>Setas</b><span class="wl-demo" aria-hidden="true"><span class="ar">&lsaquo;</span>Cabelo cacheado<span class="ar">&rsaquo;</span></span><small>Toque nas setas para passar as opções uma por uma e ver cada uma na boneca.</small></button>
+      <button type="button" class="wl-mode" role="radio" data-value="lista"><b>Lista suspensa</b><span class="wl-demo list" aria-hidden="true">Cabelo cacheado<span class="ar">&#9660;</span></span><small>Toque no nome para abrir a lista com todas as opções e escolher direto.</small></button>
+    </div>
+    <h3>Pode mudar depois</h3>
+    <div class="wl-menu">
+      <div class="mm" aria-hidden="true"><div class="mh">Configurações <span>&#10005;</span></div><div><span><span class="ar">&#9666;</span> Métricas</span></div><div>Cores da página <span class="ar">&#9666;</span></div><div>Exibição das opções <span class="ar">&#9666;</span></div><div>Tamanho do texto <span class="ar">&#9666;</span></div><div><span><span class="ar">&#9666;</span> Ver as preferências e a ajuda</span></div></div>
+      <p>Tudo isso pode ser trocado a qualquer momento no botão <span class="wl-more" aria-hidden="true">&#8943;</span> (Configurações), no alto da página, ao lado de Feedback. Lá também dá para abrir esta tela de novo.</p>
+    </div>
+    <details>
+      <summary>O que tem em cada parte da página</summary>
+      <dl>
+        <dt>Boneca</dt><dd>A boneca em 3D. Arraste para girar e use a roda do mouse ou dois dedos para aproximar. Tem botões para mudar o fundo, tirar foto e parar de girar.</dd>
+        <dt>Molde</dt><dd>A folha que vai ser impressa, com as linhas de corte e de dobra.</dd>
+        <dt>Código da boneca</dt><dd>Guarda tudo o que você escolheu. Copie para salvar ou mandar para alguém, e cole depois para a boneca voltar.</dd>
+        <dt>Cabelo, Rosto, Corpo, Acessórios</dt><dd>Os menus para montar a boneca. Toque no título para abrir. O círculo ao lado de cada opção muda a cor.</dd>
+        <dt>Imprimir</dt><dd>Nome na base, tipo de letra, papel (A4 ou A3), tipo de molde e o botão Baixar PDF.</dd>
+        <dt>i</dt><dd>Sobre o projeto e créditos.</dd>
+        <dt>Tutorial</dt><dd>Vídeo de como montar a boneca.</dd>
+        <dt>Recomeçar</dt><dd>Volta a boneca para o começo.</dd>
+        <dt>Feedback</dt><dd>Mande uma ideia ou um problema para a equipe.</dd>
+        <dt>Modo escuro e música</dt><dd>Liga o modo escuro, e liga, desliga ou ajusta o volume da música.</dd>
+      </dl>
+      <p style="margin:4px 0 6px;font-size:.85rem">Dica: deixe o mouse parado em cima de um botão para ver o que ele faz.</p>
+    </details>
+  </div>
+  <div class="wl-foot">
+    <label><input type="checkbox" id="welcomeHide"> Não mostrar mais</label>
+    <button class="btn primary" id="welcomeOk" type="button">Confirmar</button>
+  </div>
 </dialog>
 
 <div id="consent" role="region" aria-label="Aviso de cookies" hidden>
@@ -723,8 +824,8 @@
 <script src="data/model.js"></script>
 <script src="data/layers.js"></script>
 <script src="data/ashley.js"></script>
-<script src="js/config.js?v=70"></script>
-<script src="js/catalog.js?v=70"></script>
-<script src="js/app.js?v=70"></script>
+<script src="js/config.js?v=71"></script>
+<script src="js/catalog.js?v=71"></script>
+<script src="js/app.js?v=71"></script>
 </body>
 </html>

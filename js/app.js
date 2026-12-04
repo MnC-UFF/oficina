@@ -1404,7 +1404,7 @@
       codeBox.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); apply(); } });
       scheduleCode();
     }
-    initSettings(); initMusic(); initPlacar(); initConsent();
+    initSettings(); initWelcome(); initMusic(); initPlacar(); initConsent();
     initThree(); initPip();
     refresh();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => refresh('name'));
@@ -1417,6 +1417,7 @@
     const r = document.documentElement; r.dataset.ui = ui.theme; r.dataset.display = ui.display; r.dataset.text = ui.text;
     const dt = document.getElementById('darkToggle'); if (dt) dt.setAttribute('aria-checked', String(ui.theme === 'escuro'));
     document.querySelectorAll('#moreMenu .submenu').forEach(m => m.querySelectorAll('[role="menuitemradio"]').forEach(b => b.setAttribute('aria-checked', String(ui[m.dataset.setting] === b.dataset.value))));
+    document.querySelectorAll('#welcome [data-setting]').forEach(m => m.querySelectorAll('[role="radio"]').forEach(b => b.setAttribute('aria-checked', String(ui[m.dataset.setting] === b.dataset.value))));
     if (typeof init === 'function' && init.paintBg) init.paintBg();   // the doll's default background follows dark mode
   }
 
@@ -1560,6 +1561,26 @@
     document.getElementById('consentYes').addEventListener('click', () => set('sim'));
     document.getElementById('consentNo').addEventListener('click', () => set('nao'));
     if (v === 'sim') load(); else if (v !== 'nao') bar.hidden = false;
+  }
+  /* First visit: the "Preferências" window, right after the opening screen. It explains the app, sets the same things as
+     the ⋯ menu (colours, text size, arrows or list) and tells where to change them later. "Não mostrar mais" keeps it
+     closed in this browser; the ⋯ menu opens it again. */
+  function initWelcome() {
+    const dlg = document.getElementById('welcome'); if (!dlg) return;
+    const hide = document.getElementById('welcomeHide');
+    dlg.querySelectorAll('[data-setting] [role="radio"]').forEach(b => b.addEventListener('click', () => {
+      const k = b.closest('[data-setting]').dataset.setting; ui[k] = b.dataset.value; if (k === 'theme' && ui.theme !== 'escuro') ui.lightTheme = ui.theme;
+      saveUi(); applyUi(); }));
+    const open = () => { hide.checked = !!ui.welcomeHidden; applyUi(); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+      document.getElementById('welcomeOk').focus(); };
+    document.getElementById('welcomeOk').addEventListener('click', () => { ui.welcomeHidden = hide.checked; saveUi(); if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); });
+    const again = document.getElementById('welcomeBtn');
+    if (again) again.addEventListener('click', () => { document.getElementById('moreClose').click(); open(); });
+    if (ui.welcomeHidden) return;
+    // wait for the opening screen to start fading out
+    const ready = () => { const sp = document.getElementById('splash'); return !sp || sp.classList.contains('gone'); };
+    if (ready()) return open();
+    const t = setInterval(() => { if (ready()) { clearInterval(t); open(); } }, 150);
   }
   function initSettings() {
     applyUi();
