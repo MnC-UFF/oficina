@@ -1,0 +1,36 @@
+Cientista de Papel
+Copyright (c) 2026 Projeto Meninas nas Ciências (UFF). Todos os direitos reservados.
+
+1. Código
+
+O código-fonte deste repositório (index.html e a pasta js/) é propriedade do
+projeto Meninas nas Ciências (UFF). É permitido abrir e usar o aplicativo.
+Copiar, modificar ou redistribuir o código depende de autorização do projeto.
+
+2. Bonecas, moldes e arte
+
+As bonecas, os moldes impressos e a arte (pasta data/) estão licenciados sob a
+Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional
+(CC BY-NC-SA 4.0): https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br
+
+Você pode imprimir, usar e adaptar as bonecas, desde que dê o crédito ao
+projeto Meninas nas Ciências e compartilhe as adaptações sob a mesma licença.
+É proibido vender as bonecas, os moldes ou este aplicativo.
+
+Modelo base da boneca: TitanPapercraft, encomendado pelo projeto.
+Arte e recursos visuais: Ashley Campos e Vladimir Martins.
+
+3. Música e vídeo
+
+A música (media/musica.mp3) é de leemondrop1, encomendada pelo projeto, e o
+vídeo tutorial (media/tutorial.mp4) foi feito pelo projeto. Ambos são para uso
+neste aplicativo.
+
+4. Bibliotecas de terceiros (pasta vendor/)
+
+Cada uma segue a sua própria licença, indicada no início do arquivo:
+- three.js e OrbitControls (Three.js Authors): licença MIT
+- jsPDF (James Hall e yWorks GmbH): licença MIT
+- qrcode-generator (Kazuhiko Arase): licença MIT
+- Fontes Baloo 2, Nunito Sans, Roboto Condensed, Patrick Hand e Pacifico (pasta
+  vendor/fonts, vindas do Google Fonts): SIL Open Font License 1.1
