@@ -1,0 +1,11 @@
+# arquivos do sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# arquivos de trabalho que não vão para o site
+*.zip
+*.psd
+*.pdo
+node_modules/
+*.log
