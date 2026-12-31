@@ -1,0 +1,58 @@
+{
+  "title": "Cientista de Papel",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-07",
+  "description": "<p>Cientista de Papel (Paper Scientist) is a browser app of the Meninas nas Ciências project (UFF, Brazil): children build their own papercraft scientist doll (hair, face, clothes, accessories, colors), see it in 3D and download the cut-and-fold template as a PDF. Available in Portuguese and English. Live version: https://mnc-uff.github.io/oficina</p><p>Aplicativo do projeto Meninas nas Ciências (UFF) para montar a sua cientista de papel e imprimir o molde. Programação feita com o auxílio de inteligência artificial (Claude, da Anthropic).</p>",
+  "creators": [
+    {
+      "name": "Martins, Vladimir Pedro Peralva Borges",
+      "affiliation": "Projeto Meninas nas Ciências, Universidade Federal Fluminense (UFF)",
+      "orcid": "0000-0002-5213-0363"
+    },
+    {
+      "name": "Campos, Ashley Fernanda de Oliveira",
+      "affiliation": "Projeto Meninas nas Ciências, Universidade Federal Fluminense (UFF)"
+    },
+    {
+      "name": "Martins, Robertta Silva",
+      "affiliation": "Projeto Meninas nas Ciências, Universidade Federal Fluminense (UFF)",
+      "orcid": "0000-0002-7177-7226"
+    },
+    {
+      "name": "Borges, Valéria de Matos",
+      "affiliation": "Projeto Meninas nas Ciências, Universidade Federal Fluminense (UFF)",
+      "orcid": "0009-0003-0458-8948"
+    },
+    {
+      "name": "Faria-Melibeu, Adriana da Cunha",
+      "affiliation": "Projeto Meninas nas Ciências, Universidade Federal Fluminense (UFF)",
+      "orcid": "0000-0003-3412-8216"
+    }
+  ],
+  "keywords": [
+    "papercraft",
+    "pepakura",
+    "paper doll",
+    "girls in science",
+    "women in science",
+    "STEM education",
+    "science outreach",
+    "Meninas nas Ciências",
+    "UFF"
+  ],
+  "access_right": "open",
+  "language": "por",
+  "related_identifiers": [
+    {
+      "identifier": "https://mnc-uff.github.io/oficina",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://meninasnasciencias.uff.br/",
+      "relation": "isPartOf",
+      "resource_type": "other"
+    }
+  ]
+}
